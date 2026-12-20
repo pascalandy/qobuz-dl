@@ -1,11 +1,15 @@
 # Documentation
 
-Project documentation lives here when it is too detailed for the README.
+Use the [quick start](../README.md#quick-start) to explore commands without an account. For an album preview or a download, start with [account setup](installation.md#set-up-your-account).
 
 ## Start with the question
 
 | Question | Read next |
 | --- | --- |
+| Which installation should I use? | [Choose a checkout, a one-time run, or a persistent install](installation.md) |
+| Which sources does the CLI accept? | [Download sources](cli.md#dl-sources) |
+| Where would an album go? | [Preview an album](examples.md#scripting) and check which [dry-run results](cli.md#dry-run) can change |
+| How do I choose between a URL and a search? | [Download by URL](examples.md#download-mode), [choose interactively](examples.md#interactive-mode), or [use the first match](examples.md#lucky-mode) |
 | How does the checked-out system work, and where should a change go? | [Architecture](architecture.md), including the owner and proof map |
 | Which checkout and command am I testing? | [Development](development.md#identify-the-checkout-and-current-work) |
 | What would make the CLI reliable for agents? | [Agent operation design](feat/2026-09-12-agent-ergonomics/design-agent-ergonomics.md) |

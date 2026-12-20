@@ -18,7 +18,7 @@ This guide organizes `qobuz-dl` by local-library goal. Examples use `uvx --from 
 
 ## 1. Account and authentication
 
-You need an active Qobuz subscription. `qobuz-dl` creates a local config on first use and stores the account details needed for later commands.
+You can [explore the commands](../README.md#quick-start) without an account. Searches and downloads use a saved configuration. A [download preview](cli.md#dry-run) also needs that configuration and exits with code `2` if it is missing.
 
 This unofficial Beta project derives app parameters from Qobuz's public web bundle. The bundle or access behavior may change without notice. An eligible account and subscription remain required. See [Qobuz access and project status](qobuz-access.md) before relying on the tool.
 
@@ -26,7 +26,7 @@ During command startup, `Logged: OK` means the login response supplied a usable 
 
 ### Log in / create the first config
 
-Run any command that requires config, or explicitly reset/create config:
+Keep your existing configuration if it works. To create or replace it, follow [account setup](installation.md#set-up-your-account). The short form of `--reset` is `-r`.
 
 ```sh
 uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl -r
@@ -438,7 +438,7 @@ uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl dl https://pl
 
 `--embed-art` and `--no-cover` are incompatible. `qobuz-dl` rejects the combination before it transfers any files.
 
-MP3 and FLAC files use the same best-effort artwork policy. With `--embed-art`, `qobuz-dl` first looks for `cover.jpg` beside the audio file, then in the parent directory. It embeds JPEG files up to and including 16,777,168 bytes. If the cover is missing, unreadable, or larger, `qobuz-dl` warns and finalizes the audio file without embedded artwork. Existing audio files are not automatically retagged when cover art becomes available.
+If `cover.jpg` already exists at the destination, the downloader keeps it even with `--og-cover`. MP3 and FLAC files use the same best-effort artwork policy. With `--embed-art`, `qobuz-dl` first looks for `cover.jpg` beside the audio file, then in the parent directory. It embeds JPEG files up to and including 16,777,168 bytes. If the cover is missing, unreadable, or larger, `qobuz-dl` warns and finalizes the audio file without embedded artwork. Existing audio files are not automatically retagged when cover art becomes available.
 
 ### Playlist file behavior
 

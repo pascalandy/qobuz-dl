@@ -48,7 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Package maturity is now Beta while the unchanged access model continues to use app parameters derived from Qobuz's public web bundle, as documented in [Qobuz access and project status](docs/qobuz-access.md)
-- `README.md` quick start begins with `qobuz-dl --reset`; `docs/cli.md` keeps behavior only: streams, exit codes, `--json`, `--dry-run`, source rules, retries, and naming. The agent-ergonomics design records what the CLI contract supersedes
+- The [quick start](README.md#quick-start) opens command help without a Qobuz account. [Installation](docs/installation.md#set-up-your-account) covers account setup and the [CLI reference](docs/cli.md) covers command behavior. The agent-ergonomics design records what the CLI contract supersedes
 - `just ci` also probes `qobuz-dl help dl`
 - Every helper script's `--help` lists examples and exit codes, rejects abbreviated long options, and prints usage errors as usage, the error, and `run '<command> --help' for usage`
 - A failed artist, label, or playlist lookup no longer ends the run with a traceback; it is reported and the next source runs
