@@ -1,6 +1,8 @@
 # Examples
 
-These examples use `uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl`, the recommended no-install workflow. If you installed the optional persistent tool with `uv tool install git+https://github.com/pascalandy/qobuz-dl.git`, you may replace `uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl` with `qobuz-dl`. From a local checkout, keep using `uv run qobuz-dl ...`, for example `uv run qobuz-dl --help`.
+For a first look without a Qobuz account, [open the command help](../README.md#quick-start). To search or download, [set up your account](installation.md#set-up-your-account). You can [preview an album](#scripting) before saving it.
+
+The examples run this fork from GitHub. In a local checkout, replace `uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl` with `uv run qobuz-dl`. For a persistent installation of this fork, use `qobuz-dl`.
 
 ## Download mode
 
@@ -8,6 +10,18 @@ Download an album URL in 24-bit, sub-96 kHz quality:
 
 ```sh
 uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl dl https://play.qobuz.com/album/qxjbxh1dc3xyb -q 7
+```
+
+Request the highest supported quality, name the album folder and tracks from their tags, and [embed the cover](use-cases.md#cover-art-behavior). The example enables cover downloads even if your config turns them off.
+
+```sh
+uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl dl https://play.qobuz.com/album/qxjbxh1dc3xyb \
+  --quality 27 \
+  --folder-format "{albumartist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]" \
+  --track-format "{tracknumber}. {tracktitle}" \
+  --cover \
+  --embed-art \
+  --og-cover
 ```
 
 Download multiple URLs to a custom directory:
@@ -134,7 +148,7 @@ uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl lucky --help
 
 ## Scripting
 
-Preview where an album would go without writing anything:
+Preview the paths for an album. This [dry run](cli.md#dry-run) logs in to Qobuz. It prints candidate paths without saving media or updating your download history. Without a config, the command exits with code `2`.
 
 ```sh
 uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl dl https://play.qobuz.com/album/qxjbxh1dc3xyb --dry-run
@@ -150,7 +164,7 @@ Each finalized path is printed on stdout, so a plain run can feed another tool. 
 
 ## Reset and duplicate tracking
 
-Reset the config file:
+To replace your current configuration, use `-r` (short for `--reset`). See [account setup](installation.md#set-up-your-account) for the prompts.
 
 ```sh
 uvx --from git+https://github.com/pascalandy/qobuz-dl.git qobuz-dl -r
