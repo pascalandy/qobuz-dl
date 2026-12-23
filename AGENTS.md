@@ -54,7 +54,7 @@ Doc map: [`docs/INDEX.md`](docs/INDEX.md)
 - `README.md` = concise front door
 - Detailed docs under `docs/`
 - Update docs when behavior/tooling/packaging/dep policy changes
-- Use `andy-mode ; docs` when docs impacted by impl change
+- Use `diataxis-docs` when docs impacted by impl change
 
 ## Start checklist
 
